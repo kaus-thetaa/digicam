@@ -1,20 +1,10 @@
-# DigiCam — A DIY Digital Camera Built on ESP32
+# DigiCam
 
-**A tiny, open-source digital camera built from affordable electronics, custom firmware, and a monochrome OLED interface.**
+DigiCam is a handheld camera built around an ESP32-CAM and a GC2145 sensor. One button handles menu navigation and capture. A monochrome OLED shows the camera state, and photos are saved as JPEGs to microSD.
 
-DigiCam is an experiment in building a dedicated digital camera from scratch using an ESP32-CAM and a GC2145 image sensor. It combines physical-button controls, an OLED menu system, SD-card photo storage, creative image processing, and wireless tools in a compact DIY build.
+The firmware rotates the captured frame before JPEG encoding, so the saved photo has the selected orientation.
 
-The idea is simple: build a camera that feels like a camera, not a development board with a web page.
-
-> **Project status:** Working prototype. Hardware behavior and firmware features may vary by build. See the documentation and acceptance tests before reproducing the project.
-
-<p align="center">
-  <img src="docs/images/digicam-hero.jpg" alt="DigiCam DIY digital camera" width="720">
-</p>
-
-<p align="center">
-  <em>Replace this image with a real photograph of your completed camera.</em>
-</p>
+**Status:** Working hardware prototype. The current firmware is a build candidate. See the [validation report](VALIDATION_REPORT.md) for static checks and the remaining build and on-device tests.
 
 ## Contents
 
@@ -28,7 +18,6 @@ The idea is simple: build a camera that feels like a camera, not a development b
 - [Wireless features](#wireless-features)
 - [Camera orientation](#camera-orientation)
 - [Project structure](#project-structure)
-- [Sample photos](#sample-photos)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
@@ -145,11 +134,10 @@ Double-check your particular board's labels before applying power. Incorrect wir
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DigiCam.git
-cd DigiCam
+git clone https://github.com/kaus-thetaa/digicam.git
+cd digicam
 ```
 
-Replace `YOUR_USERNAME` and `DigiCam` with the actual GitHub username and repository name.
 
 ### 2. Open the project
 
@@ -244,36 +232,10 @@ DigiCam/
 ├── platformio.ini
 ├── partitions_ota.csv
 ├── README.md
-├── LICENSE
 └── .gitignore
 ```
 
 This is an illustrative overview; preserve the actual source filenames and directory structure in the repository.
-
-## Sample photos
-
-Real sample images are one of the most useful ways to demonstrate the camera. Add original images captured by the hardware—ideally in daylight, indoors, and in a low-light scene.
-
-<p align="center">
-  <img src="docs/samples/daylight.jpg" alt="DigiCam sample photo in daylight" width="48%">
-  <img src="docs/samples/indoor.jpg" alt="DigiCam sample photo indoors" width="48%">
-</p>
-
-<p align="center">
-  <em>Replace these sample paths with real images captured using DigiCam.</em>
-</p>
-
-For a useful comparison, include an original image alongside any rotated or creatively processed versions. Keep the originals unchanged and mention the capture resolution and any processing applied.
-
-## Demo GIF
-
-A short GIF can show the actual device booting, navigating its OLED menu, taking a photo, and displaying the saved result.
-
-<p align="center">
-  <img src="docs/images/digicam-demo.gif" alt="DigiCam interface and photo capture demonstration" width="720">
-</p>
-
-Replace this placeholder path with your real demo GIF. Keep it short and optimized for GitHub so the README loads quickly.
 
 ## Troubleshooting
 
@@ -317,11 +279,7 @@ Please avoid committing credentials, private information, generated build output
 
 ## License
 
-This project is intended to be open source. Add a `LICENSE` file before publishing and select a license that matches your goals for firmware reuse and hardware documentation.
-
-For example, the MIT License is a simple option for permissively licensed software. Hardware designs and documentation may need a separate license if you want explicit terms for those materials.
-
-Until a license is added, do not assume that others have permission to reuse all files in this repository.
+No license has been added to this repository.
 
 ## A note from the builder
 
